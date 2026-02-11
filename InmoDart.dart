@@ -33,6 +33,11 @@ void procesarCatalogo (List<(Inmueble, InfoFinanciera)> catalogo) {
       >= 50000 && <= 150000 => precioBase, // Precio normal
       _ => precioBase * 1.10, // 10% Recargo por lujo/impuestos
     };
+    // 4. Verificar si es Apartamento, piso > 5 y sin ascensor
+    if (inmueble case Apartamento(piso: > 5, tieneAscensor: false)) {
+      precioFinal -= 2000;
+      print('>> Aplicado bono por altura sin ascensor (- \$2000)');
+    }
 
     print('Tipo: $categoria');
     print('Ubicación: [$lat, $lng] en Zona: $zonaNombrada');
@@ -54,6 +59,10 @@ void main() {
     (
       Apartamento (2, false),
       (-12.12, -77.01, zona: 'Surquillo', precio: 45000.0)
+    ),
+    (
+      Apartamento(6, false), // Piso 6, Sin ascensor
+      (-12.05, -77.02, zona: 'Centro', precio: 60000.0) 
     ),
   ];
   procesarCatalogo (listaPropiedades);
